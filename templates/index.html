@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubik's Cube Solver</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <h1>Rubik's Cube Solver</h1>
+    <p class="subtitle">Fill in the colors of your cube, then click Solve!</p>
+
+    <!-- Instructions -->
+    <div class="instructions">
+        <div class="step">
+            <span class="step-num">1</span>
+            <span>Pick a color from the palette above</span>
+        </div>
+        <div class="step">
+            <span class="step-num">2</span>
+            <span>Click the cells to paint each face</span>
+        </div>
+        <div class="step">
+            <span class="step-num">3</span>
+            <span>Click Solve to get step by step moves</span>
+        </div>
+    </div>
+
+    <!-- Color Picker -->
+    <div class="color-picker">
+        <span>Pick color:</span>
+        <div class="color-btn active" data-color="U" style="background:#e0e0e0" title="White"></div>
+        <div class="color-btn" data-color="R" style="background:#ff0000" title="Red"></div>
+        <div class="color-btn" data-color="F" style="background:#00aa00" title="Green"></div>
+        <div class="color-btn" data-color="D" style="background:#ffff00" title="Yellow"></div>
+        <div class="color-btn" data-color="L" style="background:#ff8800" title="Orange"></div>
+        <div class="color-btn" data-color="B" style="background:#0000ff" title="Blue"></div>
+    </div>
+
+    <!-- Cube Faces -->
+    <div class="cube-layout">
+
+        <div class="cube-row">
+            <div class="spacer"></div>
+            <div class="face" id="U">
+                <div class="face-label">Up (White)</div>
+                <div class="grid" data-face="U"></div>
+            </div>
+            <div class="spacer"></div>
+            <div class="spacer"></div>
+        </div>
+
+        <div class="cube-row">
+            <div class="face" id="L">
+                <div class="face-label">Left (Orange)</div>
+                <div class="grid" data-face="L"></div>
+            </div>
+            <div class="face" id="F">
+                <div class="face-label">Front (Green)</div>
+                <div class="grid" data-face="F"></div>
+            </div>
+            <div class="face" id="R">
+                <div class="face-label">Right (Red)</div>
+                <div class="grid" data-face="R"></div>
+            </div>
+            <div class="face" id="B">
+                <div class="face-label">Back (Blue)</div>
+                <div class="grid" data-face="B"></div>
+            </div>
+        </div>
+
+        <div class="cube-row">
+            <div class="spacer"></div>
+            <div class="face" id="D">
+                <div class="face-label">Down (Yellow)</div>
+                <div class="grid" data-face="D"></div>
+            </div>
+            <div class="spacer"></div>
+            <div class="spacer"></div>
+        </div>
+
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-row">
+        <button onclick="solveCube()">Solve!</button>
+        <button onclick="resetCube()">Reset</button>
+    </div>
+
+    <!-- Solution -->
+    <div class="solution" id="solution"></div>
+
+    <!-- Step by Step Navigator -->
+    <div class="move-navigator" id="move-navigator" style="display:none">
+        <div class="move-counter" id="move-counter">Move 1 of 0</div>
+        <div class="current-move" id="current-move-display">-</div>
+        <div class="nav-buttons">
+            <button id="prev-btn" onclick="prevMove()">← Prev</button>
+            <button id="next-btn" onclick="nextMove()">Next →</button>
+        </div>
+        <p class="move-hint">Follow this move on your cube</p>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

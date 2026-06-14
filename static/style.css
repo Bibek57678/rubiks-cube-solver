@@ -1,0 +1,230 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a2e;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    color: #e94560;
+}
+
+.subtitle {
+    color: #aaaaaa;
+    margin-bottom: 24px;
+}
+
+/* Color Picker */
+.color-picker {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.color-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.2s;
+}
+
+.color-btn:hover {
+    transform: scale(1.2);
+}
+
+.color-btn.active {
+    border: 3px solid #e94560;
+    transform: scale(1.2);
+}
+
+/* Cube Layout */
+.cube-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 24px;
+}
+
+.cube-row {
+    display: flex;
+    gap: 4px;
+}
+
+.spacer {
+    width: 110px;
+}
+
+.face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.face-label {
+    font-size: 0.75rem;
+    color: #aaaaaa;
+    margin-bottom: 2px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 34px);
+    grid-template-rows: repeat(3, 34px);
+    gap: 3px;
+}
+
+.cell {
+    width: 34px;
+    height: 34px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid #333;
+    transition: transform 0.1s;
+}
+
+.cell:hover {
+    transform: scale(1.1);
+    border-color: #e94560;
+}
+
+/* Buttons */
+.btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+button {
+    padding: 12px 36px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+button:first-child {
+    background: #e94560;
+    color: white;
+}
+
+button:last-child {
+    background: #444;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Solution Box */
+.solution {
+    max-width: 600px;
+    margin: 0 auto 24px auto;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.solution.success {
+    background: #1b4332;
+    border: 1px solid #2d6a4f;
+    color: #95d5b2;
+}
+
+.solution.error {
+    background: #4a1942;
+    border: 1px solid #e94560;
+    color: #ffb3c1;
+}
+
+.move {
+    display: inline-block;
+    background: #2d6a4f;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin: 4px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.move.active-move {
+    background: #e94560;
+    color: white;
+    transform: scale(1.2);
+    box-shadow: 0 0 10px #e94560;
+}
+
+/* Move Navigator */
+.move-navigator {
+    max-width: 400px;
+    margin: 0 auto 40px auto;
+    background: #16213e;
+    border: 1px solid #2563eb;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.move-counter {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    margin-bottom: 12px;
+}
+
+.current-move {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #e94560;
+    margin-bottom: 16px;
+    letter-spacing: 4px;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.nav-buttons button {
+    background: #2563eb;
+    color: white;
+    padding: 10px 28px;
+    font-size: 1rem;
+}
+
+.nav-buttons button:hover {
+    background: #1d4ed8;
+    transform: scale(1.05);
+}
+
+.move-hint {
+    font-size: 0.85rem;
+    color: #aaaaaa;
+}
